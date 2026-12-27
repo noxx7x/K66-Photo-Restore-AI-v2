@@ -3,74 +3,133 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#111214">
-    <title>Pulse — Browser Drum Machine</title>
+    <meta name="theme-color" content="#090b10">
+    <meta name="description" content="K66 Amapiano Log Drum Lab — create, shape and perform original log drums.">
+    <title>K66 — Amapiano Log Drum Lab</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <main class="machine">
+    <main class="studio">
       <header class="topbar">
-        <a class="brand" href="#" aria-label="Pulse drum machine home">
-          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span>PULSE<span class="brand-period">.</span></span>
+        <a class="brand" href="#" aria-label="K66 Studio">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>K66<span class="brand-accent"> / </span>STUDIO</span>
         </a>
-        <div class="topbar-note"><span class="live-dot"></span> A LITTLE RHYTHM GOES A LONG WAY</div>
-        <span class="version">WEB DRUM MACHINE <span>01</span></span>
+        <div class="topbar-center"><span class="live-dot"></span> AMAPIANO LOG DRUM LAB <span class="build-tag">SYNTH ENGINE 01</span></div>
+        <div class="topbar-right"><span class="audio-state" id="audio-state">AUDIO STANDBY</span><button class="icon-button" id="help-button" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button></div>
       </header>
 
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow"><span>01</span> &nbsp; BEAT LAB</p>
-          <h1 id="page-title">Make some<br><span>noise.</span></h1>
-          <p class="intro-copy">A pocket-sized beat machine.<br>Tap in a rhythm and let it run.</p>
+      <section class="control-strip">
+        <div class="title-block"><p class="eyebrow">K66 SOUND LAB <span> / 01</span></p><h1>LOG DRUM <b>LAB</b></h1></div>
+        <div class="master-controls">
+          <label class="dial-field"><span>BPM</span><input id="tempo" type="number" min="60" max="180" value="113" aria-label="Tempo in BPM"></label>
+          <label class="slider-field"><span>SWING <output id="swing-value">18%</output></span><input id="swing" type="range" min="0" max="60" value="18"></label>
+          <label class="slider-field volume-field"><span>MASTER <output id="master-value">78%</output></span><input id="master" type="range" min="0" max="100" value="78"></label>
         </div>
-        <div class="orbit-art" aria-hidden="true">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
-          <div class="orbit-core"><span></span></div>
-          <span class="orbit-label">SOUND<br>IN MOTION</span>
-        </div>
-      </section>
-
-      <section class="sequencer" aria-label="Drum sequencer">
-        <div class="section-top">
-          <div class="section-title"><span class="section-index">A.</span><h2>THE SEQUENCER</h2></div>
-          <div class="step-legend"><span></span> 16 STEPS <b>·</b> 1 BAR</div>
-        </div>
-
-        <div class="pattern">
-          <div class="grid-head">
-            <div class="instrument-heading">INSTRUMENT</div>
-            <div class="step-numbers" aria-hidden="true"></div>
-          </div>
-          <div id="tracks" class="tracks"></div>
-        </div>
-
         <div class="transport">
-          <div class="transport-buttons">
-            <button id="play-button" class="play-button" type="button" aria-label="Play pattern">
-              <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8v10.4L13 8z"/></svg>
-              <svg class="stop-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg>
-              <span id="play-label">PLAY BEAT</span>
-            </button>
-            <button id="clear-button" class="text-button" type="button">CLEAR</button>
-            <button id="random-button" class="text-button random-button" type="button"><span aria-hidden="true">⤨</span> RANDOM</button>
-          </div>
-          <div class="tempo-control">
-            <label for="tempo"><span class="tempo-label">TEMPO</span><span class="tempo-reading"><output id="tempo-value">112</output><small> BPM</small></span></label>
-            <input id="tempo" type="range" min="60" max="180" value="112" aria-label="Tempo in beats per minute">
-            <div class="tempo-range"><span>60</span><span>180</span></div>
-          </div>
+          <button id="play-button" class="transport-play" type="button" aria-label="Play pattern"><span class="play-glyph">▶</span><span id="play-label">PLAY</span></button>
+          <button id="stop-button" class="transport-stop" type="button">STOP</button>
+          <button id="record-button" class="record-button" type="button" aria-pressed="false"><i></i> REC</button>
+          <button id="metro-button" class="small-toggle" type="button" aria-pressed="false">METRO</button>
         </div>
-        <p id="status" class="status" aria-live="polite">YOUR BEAT IS READY WHEN YOU ARE.</p>
+        <div class="project-actions">
+          <select id="pattern-select" aria-label="Select pattern"><option value="A">PATTERN A</option><option value="B">PATTERN B</option><option value="C">PATTERN C</option><option value="D">PATTERN D</option></select>
+          <button id="undo-button" class="tool-button" title="Undo" disabled>↶</button><button id="redo-button" class="tool-button" title="Redo" disabled>↷</button>
+          <button id="save-pattern" class="tool-button text-tool">SAVE PATTERN</button>
+          <button id="save-preset" class="tool-button text-tool">SAVE PRESET</button>
+          <button id="export-button" class="tool-button export-tool">⬇ WAV</button>
+        </div>
       </section>
 
-      <footer>
-        <span>BUILT FOR THE JOY OF A GOOD BEAT.</span>
-        <span>NO RULES. JUST RHYTHM <b>↗</b></span>
-      </footer>
+      <section class="preset-ribbon">
+        <div class="ribbon-label">SOUND<br>ENGINE</div>
+        <div class="preset-chips" id="preset-chips" role="group" aria-label="Factory sound presets"></div>
+        <div class="current-preset"><span>ACTIVE VOICE</span><strong id="active-preset">K66 Deep Underground</strong></div>
+      </section>
+
+      <section class="performance-layout">
+        <div class="performance-main">
+          <div class="section-heading">
+            <div><span class="section-kicker">01 / PERFORMANCE</span><h2>TRIGGER PADS</h2></div>
+            <div class="pad-options"><label>MODE <select id="pad-mode"><option value="note">NOTE</option><option value="octave">OCTAVE</option><option value="preset">PRESET</option><option value="pattern">PATTERN</option><option value="fill">FILL</option><option value="mute">MUTE</option><option value="fx">FX</option></select></label><label>VELOCITY <input id="velocity" type="range" min="25" max="127" value="104"><output id="velocity-value">104</output></label></div>
+          </div>
+          <div class="pad-deck">
+            <div class="pad-bank-label"><span>PERFORMANCE BANK 01</span><span>KEYS <b>1–4 / Q–R / A–F / Z–V</b></span></div>
+            <div class="pad-grid" id="pad-grid"></div>
+            <div class="pad-footer"><span><i class="pad-led"></i> VELOCITY RESPONSE <b>ON</b></span><span>TOUCH / CLICK / COMPUTER KEYBOARD</span></div>
+          </div>
+          <div class="sequencer-panel">
+            <div class="sequencer-head">
+              <div><span class="section-kicker">02 / STEP PROGRAMMER</span><h2>LOG SEQUENCE <small id="step-count">16 STEPS</small></h2></div>
+              <div class="sequence-tools">
+                <div class="segmented" id="length-switch" role="group" aria-label="Sequence length"><button class="selected" data-length="16">16</button><button data-length="32">32</button><button data-length="64">64</button></div>
+                <button id="triplet-button" class="small-toggle" aria-pressed="false">TRIPLET</button>
+                <button id="copy-button" class="tool-button">COPY</button><button id="paste-button" class="tool-button">PASTE</button>
+                <button id="clear-button" class="tool-button">CLEAR</button>
+              </div>
+            </div>
+            <div class="step-scroll"><div class="step-ruler" id="step-ruler"></div><div class="step-grid" id="step-grid"></div></div>
+            <div class="step-editor">
+              <div class="selected-step"><span>SELECTED STEP</span><strong id="selected-step-label">—</strong></div>
+              <label>NOTE <select id="step-note"></select></label>
+              <label>VEL <input id="step-velocity" type="range" min="1" max="127" value="100"><output id="step-velocity-value">100</output></label>
+              <label>CHANCE <input id="step-probability" type="range" min="0" max="100" value="100"><output id="step-probability-value">100%</output></label>
+              <label>GATE <input id="step-gate" type="range" min="20" max="100" value="82"><output id="step-gate-value">82%</output></label>
+              <label>MICRO <select id="step-micro"><option value="-20">−20 ms</option><option value="-10">−10 ms</option><option value="0" selected>0 ms</option><option value="10">+10 ms</option><option value="20">+20 ms</option></select></label>
+              <label class="check-label"><input id="step-glide" type="checkbox"> GLIDE</label>
+              <button id="accent-button" class="small-toggle">ACCENT</button>
+              <label>ROLL <select id="step-roll"><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <div class="side-heading"><div><span class="section-kicker">SOUND DESIGN</span><h2>FM SYNTH</h2></div><span class="engine-badge"><i></i> LIVE</span></div>
+          <div class="synth-readout"><div><span>ROOT / NOTE</span><strong id="root-readout">A1 <small>55.0 Hz</small></strong></div><div class="wave-display"><canvas id="wave-canvas" width="180" height="48" aria-label="Synth waveform visualizer"></canvas></div></div>
+          <label class="control-row"><span>ROOT NOTE</span><select id="root-note"></select></label>
+          <label class="control-row"><span>CARRIER RATIO</span><output id="carrier-value">1.00</output><input id="carrier" type="range" min="0.5" max="8" step="0.05" value="1"></label>
+          <label class="control-row"><span>FM RATIO</span><output id="ratio-value">2.00</output><input id="ratio" type="range" min="0.25" max="16" step="0.05" value="2"></label>
+          <label class="control-row"><span>FM INDEX</span><output id="fm-value">1.80</output><input id="fm-index" type="range" min="0" max="12" step="0.1" value="1.8"></label>
+          <label class="control-row"><span>PITCH DROP</span><output id="pitch-value">+24 st</output><input id="pitch" type="range" min="0" max="48" value="24"></label>
+          <label class="control-row"><span>PITCH DECAY</span><output id="pitch-decay-value">35 ms</output><input id="pitch-decay" type="range" min="5" max="250" value="35"></label>
+          <label class="control-row"><span>GLIDE</span><output id="glide-value">85 ms</output><input id="glide" type="range" min="0" max="500" value="85"></label>
+          <label class="control-row"><span>AMP DECAY</span><output id="decay-value">550 ms</output><input id="decay" type="range" min="80" max="1600" value="550"></label>
+          <div class="knob-grid">
+            <label class="knob-control"><span>ATTACK</span><input id="attack" type="range" min="1" max="100" value="2"><output>2 ms</output></label>
+            <label class="knob-control"><span>BODY</span><input id="body" type="range" min="0" max="100" value="70"><output>70%</output></label>
+            <label class="knob-control"><span>PUNCH</span><input id="punch" type="range" min="0" max="100" value="68"><output>68%</output></label>
+            <label class="knob-control"><span>RESONANCE</span><input id="resonance" type="range" min="0" max="100" value="25"><output>25%</output></label>
+            <label class="knob-control"><span>SUB MIX</span><input id="sub" type="range" min="0" max="100" value="65"><output>65%</output></label>
+            <label class="knob-control"><span>DRIVE</span><input id="drive" type="range" min="0" max="100" value="8"><output>8%</output></label>
+            <label class="knob-control"><span>FILTER</span><input id="filter" type="range" min="150" max="12000" value="4200"><output>4.2 kHz</output></label>
+            <label class="knob-control"><span>HARMONICS</span><input id="harmonics" type="range" min="0" max="100" value="36"><output>36%</output></label>
+          </div>
+          <div class="smart-tools">
+            <div class="side-heading compact"><div><span class="section-kicker">QUICK TUNE</span><h2>SHAPE THE VOICE</h2></div></div>
+            <div class="smart-buttons"><button data-shape="deeper">DEEPER</button><button data-shape="punchier">PUNCHIER</button><button data-shape="melodic">MELODIC</button><button data-shape="sgija">MORE SGIJA</button><button data-shape="private">PRIVATE SCHOOL</button><button data-shape="simplify">DARKER</button></div>
+            <form id="command-form" class="command-form"><input id="command-input" type="text" placeholder="Try: add more glide…" aria-label="Local sound command"><button type="submit" aria-label="Run command">↗</button></form>
+            <p id="command-feedback" class="command-feedback" aria-live="polite">LOCAL COMMANDS · NO CLOUD REQUIRED</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lower-workspace">
+        <div class="groove-panel">
+          <div class="section-heading compact"><div><span class="section-kicker">03 / RHYTHM DESIGNER</span><h2>GROOVE GENERATOR</h2></div><button id="variation-button" class="tool-button">↻ VARIATION</button></div>
+          <div class="groove-buttons" id="groove-buttons"></div>
+          <div class="pattern-actions"><button id="random-button">✧ RANDOMIZE</button><button id="suggest-button">✦ SUGGEST PATTERN</button><button id="simplify-pattern">— SIMPLIFY</button><span id="pattern-status" aria-live="polite">Pattern A · ready to edit</span></div>
+        </div>
+        <div class="fx-panel">
+          <div class="section-heading compact"><div><span class="section-kicker">04 / LIVE PERFORMANCE</span><h2>CRAZY LOG FX</h2></div><label class="macro-control">INTENSITY <input id="crazy-mix" type="range" min="0" max="100" value="22"><output id="crazy-value">22%</output></label></div>
+          <div class="fx-buttons">
+            <button data-fx="filter">FILTER SWEEP</button><button data-fx="stutter">STUTTER</button><button data-fx="repeat">BEAT REPEAT</button><button data-fx="tape">TAPE STOP</button><button data-fx="delay">DELAY THROW</button><button data-fx="boost">BASS BOOST</button><button data-fx="drop">DROP-OUT</button><button data-fx="fill">FILL ROLL</button>
+          </div>
+        </div>
+      </section>
+      <footer><span><b>K66</b> MEGA DJ STUDIO AI <i>·</i> CREATE. MIX. MASTER. GO CRAZY.</span><span id="footer-status">SOUND RUNS LOCALLY IN YOUR BROWSER</span></footer>
     </main>
+    <dialog id="help-dialog"><form method="dialog"><button class="dialog-close" aria-label="Close">×</button><span class="section-kicker">QUICK REFERENCE</span><h2>PERFORM WITH THE KEYBOARD</h2><p><kbd>1–4</kbd> / <kbd>Q–R</kbd> / <kbd>A–F</kbd> / <kbd>Z–V</kbd> trigger the 16 pads.</p><p><kbd>Space</kbd> starts or stops the sequencer. Changes are saved locally on this device.</p><p>Audio begins after your first interaction. WAV export renders the active sequence offline.</p></form></dialog>
   </body>
 </html>
