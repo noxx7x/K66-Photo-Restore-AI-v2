@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111214">
+    <title>Pulse — Browser Drum Machine</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="machine">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Pulse drum machine home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>PULSE<span class="brand-period">.</span></span>
+        </a>
+        <div class="topbar-note"><span class="live-dot"></span> A LITTLE RHYTHM GOES A LONG WAY</div>
+        <span class="version">WEB DRUM MACHINE <span>01</span></span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span>01</span> &nbsp; BEAT LAB</p>
+          <h1 id="page-title">Make some<br><span>noise.</span></h1>
+          <p class="intro-copy">A pocket-sized beat machine.<br>Tap in a rhythm and let it run.</p>
+        </div>
+        <div class="orbit-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit-core"><span></span></div>
+          <span class="orbit-label">SOUND<br>IN MOTION</span>
+        </div>
+      </section>
+
+      <section class="sequencer" aria-label="Drum sequencer">
+        <div class="section-top">
+          <div class="section-title"><span class="section-index">A.</span><h2>THE SEQUENCER</h2></div>
+          <div class="step-legend"><span></span> 16 STEPS <b>·</b> 1 BAR</div>
+        </div>
+
+        <div class="pattern">
+          <div class="grid-head">
+            <div class="instrument-heading">INSTRUMENT</div>
+            <div class="step-numbers" aria-hidden="true"></div>
+          </div>
+          <div id="tracks" class="tracks"></div>
+        </div>
+
+        <div class="transport">
+          <div class="transport-buttons">
+            <button id="play-button" class="play-button" type="button" aria-label="Play pattern">
+              <svg class="play-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.8v10.4L13 8z"/></svg>
+              <svg class="stop-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5h9v9h-9z"/></svg>
+              <span id="play-label">PLAY BEAT</span>
+            </button>
+            <button id="clear-button" class="text-button" type="button">CLEAR</button>
+            <button id="random-button" class="text-button random-button" type="button"><span aria-hidden="true">⤨</span> RANDOM</button>
+          </div>
+          <div class="tempo-control">
+            <label for="tempo"><span class="tempo-label">TEMPO</span><span class="tempo-reading"><output id="tempo-value">112</output><small> BPM</small></span></label>
+            <input id="tempo" type="range" min="60" max="180" value="112" aria-label="Tempo in beats per minute">
+            <div class="tempo-range"><span>60</span><span>180</span></div>
+          </div>
+        </div>
+        <p id="status" class="status" aria-live="polite">YOUR BEAT IS READY WHEN YOU ARE.</p>
+      </section>
+
+      <footer>
+        <span>BUILT FOR THE JOY OF A GOOD BEAT.</span>
+        <span>NO RULES. JUST RHYTHM <b>↗</b></span>
+      </footer>
+    </main>
+  </body>
+</html>
